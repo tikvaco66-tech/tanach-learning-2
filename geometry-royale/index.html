@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#11182d"><title>קרב המרובעים | Geometry Royale</title>
+<style>
+:root{--bg:#10162a;--panel:#1b2542;--panel2:#263557;--gold:#ffd34f;--cyan:#54e3f3;--green:#54df9a;--red:#ff6b78;--white:#f7f8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#354c79 0,#171f39 42%,#0c1121 100%);color:var(--white);font-family:Arial,"Noto Sans Hebrew",sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer} .wrap{max-width:850px;margin:auto;padding:14px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 2px 14px}.logo{font-weight:1000;letter-spacing:1px;font-size:clamp(19px,4vw,28px);text-shadow:0 3px 0 #7549a5}.logo span{color:var(--gold)}.tag{font-size:11px;color:#c6d4f2;border:1px solid #52678f;border-radius:20px;padding:7px 10px}
+.hero{border:1px solid #52688f;border-radius:22px;overflow:hidden;background:linear-gradient(120deg,#293e68,#172342 60%,#422f70);box-shadow:0 15px 40px #0006;position:relative}
+.hero:before{content:"";position:absolute;width:230px;height:230px;border:24px solid #ffffff0b;transform:rotate(30deg);left:-60px;top:-85px}
+.hero-in{padding:24px 22px;position:relative}.eyebrow{color:var(--cyan);font-weight:bold;font-size:12px;letter-spacing:2px}.hero h1{font-size:clamp(30px,7vw,54px);line-height:1.05;margin:9px 0;color:white;text-shadow:0 4px 0 #6b4da0}.hero p{color:#d7e2ff;line-height:1.6;margin:8px 0 18px;max-width:560px}
+.stats{display:flex;gap:9px;flex-wrap:wrap}.stat{background:#101a33a8;border:1px solid #60749a;border-radius:12px;padding:9px 13px;font-size:12px}.stat b{color:var(--gold);font-size:17px;display:block}
+.primary,.secondary,.answer,.smallbtn{border:0;border-radius:13px;padding:13px 17px;font-weight:800;transition:.15s}.primary{background:linear-gradient(135deg,#ffe16a,#ffad38);color:#2b2142;box-shadow:0 4px 0 #b66a27}.primary:active{transform:translateY(3px);box-shadow:0 1px 0 #b66a27}.secondary{background:#31466e;color:white;border:1px solid #667eaa}.startrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.panel{background:linear-gradient(145deg,#202d4d,#17213a);border:1px solid #40577f;border-radius:20px;padding:18px;margin-top:14px;box-shadow:0 10px 30px #0003}
+.hidden{display:none!important}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.pill{border-radius:30px;background:#30466f;padding:7px 11px;font-size:12px;color:#e5edff}.score{color:var(--gold);font-weight:900}.bar{height:9px;background:#0c1428;border-radius:20px;overflow:hidden;margin:12px 0 18px}.bar>i{display:block;height:100%;background:linear-gradient(90deg,#48d9e9,#63e49c);width:0;transition:width .3s}
+.stage{color:var(--cyan);font-size:13px;font-weight:bold}.question{font-size:clamp(21px,4vw,29px);line-height:1.4;margin:10px 0 18px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{text-align:right;background:#2a3b60;color:white;border:1px solid #60779f;min-height:58px;line-height:1.35}.answer:hover{background:#394f7b}.answer:disabled{cursor:default;opacity:1}.answer.correct{background:#164c43;border:2px solid var(--green)}.answer.wrong{background:#592e48;border:2px solid var(--red)}
+.feedback{margin-top:14px;border-radius:14px;padding:14px;background:#101a31;border:1px solid #536a91;line-height:1.6}.feedback.good{border-color:var(--green)}.feedback.bad{border-color:var(--red)}.feedback strong{display:block;margin-bottom:5px}
+.controls{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.lives{color:#ff9aa3;letter-spacing:3px}.map{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:16px}.node{background:#243454;border:1px solid #526b97;border-radius:12px;padding:10px 3px;text-align:center;font-size:11px;color:#dce8ff}.node b{display:block;font-size:17px;color:var(--gold);margin-bottom:4px}.node.done{background:#145244;border-color:#4bd69b}.node.current{outline:2px solid var(--gold)}
+.drawarea{background:#f6f8ff;border-radius:14px;overflow:hidden;margin:12px 0}.drawarea canvas{display:block;width:100%;height:220px;touch-action:none}.tools{display:flex;gap:8px;flex-wrap:wrap}.smallbtn{padding:9px 12px;background:#34496e;color:white;border:1px solid #6a80a7;font-size:13px}
+.namebox{background:#101a31;color:white;border:1px solid #526b97;border-radius:12px;padding:12px;width:100%;margin:10px 0}
+.result{text-align:center;padding:20px}.result .big{font-size:55px;color:var(--gold);font-weight:1000}.result h2{font-size:30px;margin:5px}
+.note{color:#bdcbe6;font-size:12px;line-height:1.6;margin-top:14px}.footer{text-align:center;color:#8294b7;font-size:11px;padding:22px 0}
+@media(max-width:520px){.answers{grid-template-columns:1fr}.hero-in{padding:20px 17px}.map{grid-template-columns:repeat(5,1fr)}.panel{padding:15px}}
+</style></head>
+<body><main class="wrap">
+<header><div class="logo">GEOMETRY <span>ROYALE</span></div><div class="tag">משחק משימות לכיתה ה׳</div></header>
+<section class="hero" id="intro"><div class="hero-in"><div class="eyebrow">BATTLE ARENA · MATH EDITION</div><h1>קרב<br>המרובעים</h1><p>נוחתים בזירת הגיאומטריה, כובשים אזורים, אוספים נקודות ומביסים את בוס המרובעים. כל תשובה נכונה מקרבת אותך לניצחון!</p><div class="stats"><div class="stat"><b>6</b>מרובעים</div><div class="stat"><b>15</b>משימות</div><div class="stat"><b>150</b>נקודות אפשריות</div></div><div class="startrow"><button class="primary" id="start">🚀 מתחילים לשחק</button><button class="secondary" id="rules">איך משחקים?</button></div></div></section>
+<section class="panel hidden" id="rulesbox"><b>כללי הקרב</b><p>עונים על שאלות, קוראים את ההסבר אחרי כל תשובה, ומתקדמים בין אזורי המפה. יש גם משימת סרטוט במחברת ואתגרי נימוק. לא משתמשים במד זווית או בסרגל למדידת תשובות – מסיקים לפי התכונות.</p><button class="smallbtn" id="closerules">הבנתי</button></section>
+<section class="panel hidden" id="game">
+<div class="topline"><span class="pill" id="stagepill">אזור הנחיתה</span><span class="score">⭐ <span id="score">0</span> נקודות</span><span class="lives" id="lives">♥ ♥ ♥</span></div>
+<div class="bar"><i id="progress"></i></div>
+<div class="map" id="map"></div>
+<div class="stage" id="stage">שלב 1</div><div class="question" id="question"></div>
+<div id="answerbox" class="answers"></div><div id="drawing" class="hidden">
+<p>ציירו במחברת לפי ההוראה. אחר כך סמנו שבדקתם את התכונות.</p><div class="drawarea"><canvas id="canvas" width="700" height="260"></canvas></div><div class="tools"><button class="smallbtn" id="clearcanvas">נקה ציור</button><button class="smallbtn" id="showmodel">הצג דוגמה</button></div><label style="display:flex;gap:9px;align-items:center;margin-top:12px"><input type="checkbox" id="drawcheck"> סיימתי לצייר ובדקתי את התכונות</label><button class="primary" id="drawsubmit" style="margin-top:12px" disabled>סיימתי את המשימה</button></div>
+<div id="feedback" class="feedback hidden"></div><div class="controls"><span class="pill" id="counter">משימה 1 מתוך 15</span><button class="primary hidden" id="next">המשך לאזור הבא ←</button></div>
+</section>
+<section class="panel hidden" id="finish"><div class="result"><div style="font-size:42px">🏆</div><h2 id="resulttitle">ניצחון בזירה!</h2><div class="big"><span id="finalscore">0</span></div><div>נקודות מתוך 150</div><p id="resulttext"></p><input class="namebox" id="playername" placeholder="שם הלוחם/ת (לא חובה)"><button class="primary" id="restart">🔁 משחק חדש</button><button class="secondary" id="print" style="margin-right:6px">הדפסת תוצאה</button></div></section>
+<div class="footer">קרב המרובעים · תרגול גיאומטריה לכיתה ה׳ · ללא שאלות על אלכסונים</div>
+</main>
+<script>
+const tasks=[
+{zone:"אזור הנחיתה",q:"יש לי ארבע צלעות שוות וארבע זוויות ישרות. מי אני?",o:["מעוין","ריבוע","מלבן","דלתון"],a:1,e:"ריבוע הוא מרובע שכל ארבע צלעותיו שוות וכל ארבע זוויותיו ישרות."},
+{zone:"מחנה הצלעות",q:"במלבן, אילו צלעות שוות זו לזו?",o:["רק הצלעות הסמוכות","כל ארבע הצלעות","הצלעות הנגדיות","אין צלעות שוות"],a:2,e:"במלבן כל זוג צלעות נגדיות שוות ומקבילות."},
+{zone:"אזור המעוין",q:"איזו תכונה מתאימה תמיד למעוין?",o:["כל הזוויות ישרות","כל ארבע הצלעות שוות","רק זוג אחד של צלעות מקבילות","כל הצלעות שונות"],a:1,e:"במעוין כל ארבע הצלעות שוות. הזוויות אינן חייבות להיות ישרות."},
+{zone:"מגדל הזוויות",q:"במקבילית אחת הזוויות היא 70°. מה גודל הזווית הסמוכה לה?",o:["70°","90°","110°","180°"],a:2,e:"זוויות סמוכות במקבילית משלימות ל-180°. לכן 180°−70°=110°."},
+{zone:"מחסן השלל",q:"במרובע ABCD, איזו צלע נגדית לצלע AB?",o:["AD","BC","CD","AC"],a:2,e:"AB ו-CD הן צלעות נגדיות. צלעות סמוכות חולקות קודקוד."},
+{zone:"גשר המקבילים",q:"איזה זוג צלעות מקבילות במלבן ABCD?",o:["AB ו-BC","AB ו-CD","AB ו-AD","AC ו-BD"],a:1,e:"במלבן שני זוגות של צלעות נגדיות מקבילות: AB מקבילה ל-CD, ו-AD מקבילה ל-BC."},
+{zone:"יער הדלתונים",q:"מה מאפיין דלתון?",o:["כל ארבע הצלעות שוות","שני זוגות של צלעות סמוכות שוות","כל הזוויות ישרות","שני זוגות צלעות נגדיות מקבילות"],a:1,e:"בדלתון יש שני זוגות של צלעות סמוכות שוות."},
+{zone:"מכרה הטרפז",q:"איזה תיאור מתאים לטרפז לפי ההגדרה הנלמדת כאן?",o:["ארבע צלעות שוות","ארבע זוויות ישרות","זוג אחד של צלעות נגדיות מקבילות","שני זוגות צלעות סמוכות שוות"],a:2,e:"לטרפז יש זוג אחד של צלעות נגדיות מקבילות. שימו לב להגדרה שבה משתמשים בכיתה."},
+{zone:"שער ההכלה",q:"איזה משפט נכון?",o:["כל מלבן הוא ריבוע","כל ריבוע הוא מלבן","כל מעוין הוא ריבוע","כל מקבילית היא מלבן"],a:1,e:"ריבוע מקיים את כל תכונות המלבן, ובנוסף כל צלעותיו שוות. לכן כל ריבוע הוא מלבן, אך לא כל מלבן הוא ריבוע."},
+{zone:"אתגר הצלע החסרה",q:"במקבילית צלע אחת באורך 8 ס״מ. מה אורך הצלע הנגדית לה?",o:["4 ס״מ","8 ס״מ","16 ס״מ","אי אפשר לדעת"],a:1,e:"במקבילית צלעות נגדיות שוות, ולכן הצלע הנגדית היא 8 ס״מ."},
+{zone:"אתגר הזווית החסרה",q:"במלבן שלוש זוויות ישרות. מה גודל הזווית הרביעית?",o:["45°","90°","120°","180°"],a:1,e:"כל ארבע הזוויות במלבן הן זוויות ישרות, כלומר 90°."},
+{zone:"מבחן נכון או לא נכון",q:"כל ריבוע הוא גם מלבן וגם מעוין.",o:["נכון","לא נכון"],a:0,e:"נכון! לריבוע יש ארבע זוויות ישרות כמו למלבן וארבע צלעות שוות כמו למעוין."},
+{zone:"משימת הנימוק",q:"תלמיד אמר: ״כל מלבן הוא ריבוע כי לשניהם ארבע זוויות ישרות״. מה נכון לומר?",o:["הוא צודק","הוא טועה: למלבן לא חייבות להיות ארבע צלעות שוות","הוא טועה: למלבן אין זוויות ישרות","אי אפשר לדעת"],a:1,e:"הנימוק: ריבוע חייב לכלול ארבע צלעות שוות. במלבן מספיקות ארבע זוויות ישרות וצלעות נגדיות שוות."},
+{zone:"משימת הבנייה",type:"draw",q:"בנו במחברת מלבן שאורכו 6 ס״מ ורוחבו 3 ס״מ. סמנו את אורכי כל ארבע הצלעות.",e:"במלבן שתי צלעות באורך 6 ס״מ ושתי צלעות באורך 3 ס״מ. הצלעות הנגדיות שוות והזוויות ישרות."},
+{zone:"הבוס הגדול",q:"איזה מרובע מתאים לכל התכונות הבאות: ארבע צלעות שוות, ארבע זוויות ישרות, שני זוגות של צלעות נגדיות מקבילות?",o:["מעוין שאינו ריבוע","מלבן שאינו ריבוע","ריבוע","דלתון"],a:2,e:"ריבוע מקיים את כל התכונות. זהו הבוס האחרון – ניצחתם את קרב המרובעים!"}
+];
+let index=0,score=0,life=3,done=false;
+const $=id=>document.getElementById(id);
+function map(){ $('map').innerHTML=tasks.map((t,i)=>'<div class="node '+(i<index?'done':i===index?'current':'')+'"><b>'+(i<index?'✓':i+1)+'</b>'+t.zone.replace('אזור ','')+'</div>').join('')}
+function begin(){ $('intro').classList.add('hidden');$('rulesbox').classList.add('hidden');$('finish').classList.add('hidden');$('game').classList.remove('hidden');index=0;score=0;life=3;render()}
+function render(){done=false;const t=tasks[index];$('stagepill').textContent=t.zone;$('stage').textContent='משימה '+(index+1);$('question').textContent=t.q;$('score').textContent=score;$('lives').textContent='♥ '.repeat(life);$('progress').style.width=(index/tasks.length*100)+'%';$('counter').textContent='משימה '+(index+1)+' מתוך '+tasks.length;$('feedback').classList.add('hidden');$('next').classList.add('hidden');$('answerbox').classList.remove('hidden');$('drawing').classList.add('hidden');map();
+if(t.type==='draw'){$('answerbox').classList.add('hidden');$('drawing').classList.remove('hidden');$('drawcheck').checked=false;$('drawsubmit').disabled=true;clearCanvas()}
+else{$('answerbox').innerHTML=t.o.map((v,i)=>'<button class="answer" data-i="'+i+'">'+String.fromCharCode(65+i)+'. '+v+'</button>').join('');$('answerbox').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>answer(+b.dataset.i)))}
+}
+function explain(good,msg){const f=$('feedback');f.className='feedback '+(good?'good':'bad');f.innerHTML='<strong>'+(good?'🎯 פגיעה מדויקת! +10 נקודות':'🛡️ לא הפעם – לומדים וממשיכים')+'</strong>'+msg;$('feedback').classList.remove('hidden');$('next').classList.remove('hidden');$('next').textContent=index===tasks.length-1?'לתוצאות ולניצחון':'המשך ←';$('answerbox').querySelectorAll('button').forEach(b=>b.disabled=true)}
+function answer(n){if(done)return;done=true;const t=tasks[index],good=n===t.a;if(good)score+=10;else life=Math.max(0,life-1);$('answerbox').querySelectorAll('button').forEach((b,i)=>{if(i===t.a)b.classList.add('correct');else if(i===n)b.classList.add('wrong')});$('score').textContent=score;$('lives').textContent='♥ '.repeat(life);explain(good,t.e)}
+function next(){if(index===tasks.length-1){finish();return}index++;render()}
+function finish(){$('game').classList.add('hidden');$('finish').classList.remove('hidden');$('finalscore').textContent=score;$('progress').style.width='100%';$('resulttitle').textContent=score>=120?'אלוף/ת הגיאומטריה!':score>=90?'לוחם/ת מצטיין/ת!':'המסע הושלם!';$('resulttext').textContent=score>=120?'שליטה מרשימה בתכונות המרובעים. ניצחתם בזירה!':score>=90?'עבודה טובה! עברתם את רוב האתגרים. כדאי לחזור על ההסברים ולנסות לשפר.':'כל ניסיון מחזק את הידע. קראו את ההסברים, תרגלו שוב והגיעו מוכנים יותר!'}
+$('start').onclick=begin;$('rules').onclick=()=>$('rulesbox').classList.toggle('hidden');$('closerules').onclick=()=>$('rulesbox').classList.add('hidden');$('next').onclick=next;$('restart').onclick=begin;$('print').onclick=()=>window.print();
+$('drawcheck').onchange=e=>$('drawsubmit').disabled=!e.target.checked;$('drawsubmit').onclick=()=>{const t=tasks[index];score+=10;$('score').textContent=score;$('drawing').classList.add('hidden');$('feedback').className='feedback good';$('feedback').innerHTML='<strong>🏗️ בנייה הושלמה! +10 נקודות</strong>'+t.e;$('feedback').classList.remove('hidden');$('next').classList.remove('hidden')};
+const canvas=$('canvas'),ctx=canvas.getContext('2d');let drawingNow=false;
+function clearCanvas(){ctx.fillStyle='#f6f8ff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.strokeStyle='#d8dfef';ctx.lineWidth=1;for(let x=0;x<700;x+=35){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,260);ctx.stroke()}for(let y=0;y<260;y+=35){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(700,y);ctx.stroke()}}
+function point(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}}
+canvas.addEventListener('pointerdown',e=>{drawingNow=true;canvas.setPointerCapture(e.pointerId);const p=point(e);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.strokeStyle='#2756a5';ctx.lineWidth=5;ctx.lineCap='round'});
+canvas.addEventListener('pointermove',e=>{if(!drawingNow)return;const p=point(e);ctx.lineTo(p.x,p.y);ctx.stroke()});canvas.addEventListener('pointerup',()=>drawingNow=false);canvas.addEventListener('pointercancel',()=>drawingNow=false);
+$('clearcanvas').onclick=clearCanvas;$('showmodel').onclick=()=>{clearCanvas();ctx.strokeStyle='#2756a5';ctx.lineWidth=6;ctx.strokeRect(190,55,320,150);ctx.fillStyle='#17213a';ctx.font='bold 22px Arial';ctx.fillText('6 ס״מ',320,43);ctx.fillText('3 ס״מ',520,135)};
+</script></body></html>
